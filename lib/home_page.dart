@@ -15,9 +15,11 @@ class _MyHomePageState extends State<MyHomePage> {
   Map<String, dynamic>? _weatherData;
   String? _errorMessage;
 
+  final WeatherService _weatherService = WeatherService();
+
   Future<void> _fetchWeatherData({required double latitude, required double longitude}) async {
     try {
-      final data = await WeatherService.fetchWeather(latitude : latitude, longitude : longitude);
+      final data = await _weatherService.fetchWeather(latitude : latitude, longitude : longitude);
       setState(() {
         _weatherData = data;
         _errorMessage = null;
@@ -138,6 +140,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 Text("Pression : ${pressureHpa.toStringAsFixed(1)} hPa"),
                 Text("Vent moyen : ${speedWindKmh.toStringAsFixed(1)} km/h"),
                 Text("Humidité : ${data["humidite"]["2m"]} %"),
+
                 // if (clouds > 0 && clouds < 10)
                 // Icon(Icons.sunny)
                 // else if (clouds >= 10 && clouds < 30)
